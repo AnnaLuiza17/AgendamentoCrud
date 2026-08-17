@@ -1,0 +1,53 @@
+﻿@model IEnumerable<AgendamentoCrud.Models.Agendamento>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Agendamentos</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Criar Novo</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Cliente</th>
+            <th>Serviços</th>
+            <th>@Html.DisplayNameFor(model => model.DataHora)</th>
+            <th>@Html.DisplayNameFor(model => model.Status)</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @(item.Cliente?.Nome ?? "Sem Cliente")
+                </td>
+                <td>
+                    @if (item.Itens != null && item.Itens.Any())
+                    {
+                        @string.Join(", ", item.Itens.Where(i => i.Servico != null).Select(i => i.Servico!.Nome))
+                    }
+                    else
+                    {
+                        <span>Nenhum serviço</span>
+                    }
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DataHora)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Status)
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Editar</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Detalhes</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Excluir</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
